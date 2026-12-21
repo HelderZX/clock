@@ -270,7 +270,7 @@
         pausar.querySelector('use').setAttribute('href', pausado ? '#i-comecar' : '#i-pausar');
         $('t-dica-correr').textContent = pausado
             ? 'Espaço retoma · R recomeça · Esc para'
-            : 'Espaço pausa · R recomeça · o tempo também aparece no separador do navegador';
+            : 'Espaço pausa · R recomeça';
 
         $('t-nome-correr').textContent = t.nome;
         $('t-nome-correr').hidden = !t.nome;
