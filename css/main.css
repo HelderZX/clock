@@ -568,7 +568,6 @@ main {
     font-size: 15px;
 }
 .linha-nota { margin: -4px 4px 8px; font-size: 13px; color: var(--mut); }
-.definicoes-nota { margin-top: 14px; font-size: 13px; color: var(--mut); }
 
 .segmentos { display: flex; gap: 4px; background: var(--zebra); padding: 4px; border-radius: 22px; }
 .segmentos button {
