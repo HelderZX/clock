@@ -24,7 +24,7 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. The pages are `#relogio`, `#temporizador`, `#cronometro` and `#definicoes`.
 
-It is published with GitHub Pages from the `main` branch.
+It is published with GitHub Pages from the `main` branch. GitHub Pages caches CSS and JS for 10 minutes, so the links in `index.html` carry `?v=<short commit hash>`: change it whenever a CSS or JS file changes.
 
 ## Store images
 
