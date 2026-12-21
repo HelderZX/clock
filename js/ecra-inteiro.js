@@ -39,10 +39,10 @@
     $('ei-sair').addEventListener('click', fechar);
     $('ei-calar').addEventListener('click', function () { App.som.parar(); });
 
-    /* Sem a API de ecrã inteiro, o Esc tem de fechar o painel à mão */
+    /* Normalmente o navegador apanha o Esc e sai sozinho; se o Esc chegar à página, fecha aqui */
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modo && !document.fullscreenElement) fechar();
-    });
+        if (e.key === 'Escape' && modo) { e.stopImmediatePropagation(); fechar(); }
+    }, true);
 
     function tamanho(texto) {
         const largura = window.innerWidth * 0.86 / (texto.length * 0.66);

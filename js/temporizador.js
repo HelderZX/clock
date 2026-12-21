@@ -278,7 +278,7 @@
         desenharCalar();
         App.ecraLigado('temporizador', t.estado === 'correr');
 
-        if (mudou && focoDentro && App.vista === 'temporizador') {
+        if (mudou && focoDentro && App.teclado && App.vista === 'temporizador') {
             const alvo = { escolher: botaoComecar, correr: pausar, acabou: $('t-calar') }[bloco];
             if (alvo && !alvo.disabled) alvo.focus({ preventScroll: true });
         }

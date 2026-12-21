@@ -45,6 +45,7 @@
         c.voltas.push(decorrido());
         guardar();
         desenharVoltas(true);
+        desenharTempo();
     }
 
     function zerar() {

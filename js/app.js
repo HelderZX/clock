@@ -165,6 +165,11 @@
     App.on('definicoes', (chave) => { if (chave === 'ligado') acertarTranca(); });
 
     /* ---------- Teclado ---------- */
+    /* Só se move o foco sozinho para quem está a usar o teclado */
+    App.teclado = false;
+    document.addEventListener('keydown', () => { App.teclado = true; }, true);
+    document.addEventListener('pointerdown', () => { App.teclado = false; }, true);
+
     const teclas = {};
     App.teclas = function (vista, fn) { teclas[vista] = fn; };
 
@@ -174,7 +179,7 @@
         const alvo = e.target;
         if (alvo.closest && alvo.closest('input, textarea, select, [contenteditable]')) return;
         /* Num botão com foco, Espaço e Enter carregam nesse botão */
-        if ((e.key === ' ' || e.key === 'Enter') && alvo.closest && alvo.closest('button, a')) return;
+        if (alvo.closest && ((e.key === ' ' && alvo.closest('button')) || (e.key === 'Enter' && alvo.closest('button, a')))) return;
         const vista = (App.emEcraInteiro && App.emEcraInteiro()) || App.vista;
         const fn = teclas[vista];
         if (fn && fn(e) === true) e.preventDefault();
