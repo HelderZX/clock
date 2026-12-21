@@ -1,60 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>stopwatch</title>
-    <!--CSS-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Timer</title>
+    <meta name="description" content="Relógio mundial, temporizador e cronómetro.">
+    <meta name="theme-color" content="#c7cfdd">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/main.css">
-    <!--Icons-->
-    <script src="https://kit.fontawesome.com/26acf264ae.js" crossorigin="anonymous"></script>
+    <script>
+        /* Tema antes de pintar, para não piscar */
+        if (localStorage.getItem('timer.tema') === 'escuro') document.documentElement.classList.add('escuro');
+    </script>
 </head>
 <body>
-    <nav>
-        <div class="button-navigation">
-            <a href="watch.html">     <button class="nav-button off"> <i class="fa-solid fa-clock"></i>          </button></a>
-            <a href="index.html">     <button class="nav-button on"> <i class="fa-solid fa-hourglass-half"></i> </button></a>
-            <a href="stopwatch.html"> <button class="nav-button off">  <i class="fa-solid fa-stopwatch"></i>      </button></a>
+    <!-- Ícones -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/></symbol>
+        <symbol id="i-cronometro" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 14V10M10 2h4M12 2v5M18.5 7.5l1.5-1.5"/></symbol>
+        <symbol id="i-comecar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+        <symbol id="i-pausar" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></symbol>
+        <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+        <symbol id="i-repor" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+        <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+        <symbol id="i-volta" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-ecra" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+        <symbol id="i-definicoes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+        <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+        <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-cima" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+        <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    </svg>
+
+    <header class="topo">
+        <a class="marca" href="#temporizador" aria-label="Timer, início">
+            <svg viewBox="40 40 432 432" aria-hidden="true"><rect class="m-corpo" x="226" y="62" width="60" height="48" rx="16"/><rect class="m-corpo" x="352" y="118" width="44" height="34" rx="12" transform="rotate(45 374 135)"/><circle class="m-corpo" cx="256" cy="284" r="168"/><circle class="m-dentro" cx="256" cy="284" r="124"/><path class="m-fatia" d="M256 284 L256 160 A124 124 0 0 1 363.4 346 Z"/><circle class="m-centro" cx="256" cy="284" r="24"/></svg>
+            <span class="marca-nome">Timer</span>
+        </a>
+        <div class="controlos">
+            <button type="button" class="redondo pequeno" id="botao-ecra" aria-label="Ecrã inteiro"><svg width="18" height="18"><use href="#i-ecra"/></svg></button>
+            <a class="redondo pequeno" id="botao-definicoes" href="#definicoes" aria-label="Definições"><svg width="18" height="18"><use href="#i-definicoes"/></svg></a>
+            <button type="button" class="tema" id="botao-tema" role="switch" aria-checked="false" aria-label="Modo escuro">
+                <svg width="22" height="22"><use href="#i-sol"/></svg>
+                <span class="interruptor"><span></span></span>
+                <svg width="22" height="22"><use href="#i-lua"/></svg>
+            </button>
         </div>
-        <div class="button-colorMode">
-            <i class="fa-solid fa-sun"></i>
-            <label class="switch">
-                <input type="checkbox" id="switch">
-                <span class="slider"></span>
-            </label>
-            <i class="fa-solid fa-moon"></i>
-        </div>
+    </header>
+
+    <nav class="abas" aria-label="Ferramentas">
+        <a href="#relogio" data-vista="relogio"><span class="circulo"><svg width="19" height="19"><use href="#i-relogio"/></svg></span>Relógio</a>
+        <a href="#temporizador" data-vista="temporizador"><span class="circulo"><svg width="19" height="19"><use href="#i-ampulheta"/></svg></span>Temporizador</a>
+        <a href="#cronometro" data-vista="cronometro"><span class="circulo"><svg width="19" height="19"><use href="#i-cronometro"/></svg></span>Cronómetro</a>
     </nav>
-    <!-- clock -->
-    <section class="timer center">
-        <div id="clock" class="timer-text">
-            <div class="select-number">
-                <button class="plus"></button>
-                <span id="minutes" contenteditable="true">00</span>
-                <button class="minus"></button>
+
+    <main>
+        <!-- Relógio mundial -->
+        <section id="vista-relogio" class="vista" aria-labelledby="titulo-relogio" hidden>
+            <h1 id="titulo-relogio" class="so-leitor">Relógio mundial</h1>
+            <div class="relogio-cabeca">
+                <div class="relogio-onde"><p>Horas em</p><p class="forte" id="relogio-cidade">Lisboa</p></div>
+                <p class="relogio-hora num"><span id="relogio-hm">00:00</span><span class="seg" id="relogio-s">:00</span><span class="ampm" id="relogio-ampm"></span></p>
+                <div class="relogio-data"><p id="relogio-dia">domingo</p><p id="relogio-datacompleta">1 jan 2026</p></div>
+                <p class="relogio-linha" id="relogio-linha">Lisboa · domingo, 1 jan</p>
             </div>
-            <span>:</span>
-            <div class="select-number">
-                <button class="plus"></button>
-                <span id="seconds" contenteditable="true">00</span>
-                <button class="minus"></button>
+            <section class="cidades" aria-labelledby="titulo-cidades">
+                <div class="cidades-topo">
+                    <h2 id="titulo-cidades">Outras cidades</h2>
+                    <button type="button" class="botao-noite" id="abrir-cidade"><svg width="18" height="18"><use href="#i-mais"/></svg>Adicionar cidade</button>
+                </div>
+                <ul class="cidades-lista" id="cidades-lista"></ul>
+                <p class="cidades-vazio" id="cidades-vazio" hidden>Sem cidades</p>
+                <button type="button" class="botao-noite largo" id="abrir-cidade-telemovel"><svg width="18" height="18"><use href="#i-mais"/></svg>Adicionar cidade</button>
+            </section>
+        </section>
+
+        <!-- Temporizador -->
+        <section id="vista-temporizador" class="vista" aria-labelledby="titulo-temporizador" hidden>
+            <h1 id="titulo-temporizador" class="so-leitor">Temporizador</h1>
+
+            <div class="estado" id="t-escolher">
+                <label class="nome">
+                    <span>Nome do temporizador (opcional)</span>
+                    <input type="text" id="t-nome" maxlength="40" autocomplete="off" placeholder="Sem nome">
+                </label>
+                <div class="seletor">
+                    <div class="passo" data-campo="h">
+                        <button type="button" class="seta" data-mudar="1" aria-label="Mais horas"><svg width="30" height="30"><use href="#i-cima"/></svg></button>
+                        <input class="num" type="text" inputmode="numeric" maxlength="2" aria-label="Horas" value="00">
+                        <button type="button" class="seta" data-mudar="-1" aria-label="Menos horas"><svg width="30" height="30"><use href="#i-baixo"/></svg></button>
+                        <span class="legenda">horas</span>
+                    </div>
+                    <span class="doispontos num" aria-hidden="true">:</span>
+                    <div class="passo" data-campo="m">
+                        <button type="button" class="seta" data-mudar="1" aria-label="Mais minutos"><svg width="30" height="30"><use href="#i-cima"/></svg></button>
+                        <input class="num" type="text" inputmode="numeric" maxlength="2" aria-label="Minutos" value="10">
+                        <button type="button" class="seta" data-mudar="-1" aria-label="Menos minutos"><svg width="30" height="30"><use href="#i-baixo"/></svg></button>
+                        <span class="legenda">minutos</span>
+                    </div>
+                    <span class="doispontos num" aria-hidden="true">:</span>
+                    <div class="passo" data-campo="s">
+                        <button type="button" class="seta" data-mudar="1" aria-label="Mais segundos"><svg width="30" height="30"><use href="#i-cima"/></svg></button>
+                        <input class="num" type="text" inputmode="numeric" maxlength="2" aria-label="Segundos" value="00">
+                        <button type="button" class="seta" data-mudar="-1" aria-label="Menos segundos"><svg width="30" height="30"><use href="#i-baixo"/></svg></button>
+                        <span class="legenda">segundos</span>
+                    </div>
+                </div>
+                <div class="atalhos" role="group" aria-label="Tempos rápidos">
+                    <button type="button" class="pastilha" data-segundos="60">1 min</button>
+                    <button type="button" class="pastilha" data-segundos="300">5 min</button>
+                    <button type="button" class="pastilha" data-segundos="600">10 min</button>
+                    <button type="button" class="pastilha" data-segundos="1500">25 min</button>
+                </div>
+                <div class="botoes">
+                    <button type="button" class="acao" id="t-limpar"><span class="circulo"><svg width="23" height="23"><use href="#i-repor"/></svg></span>Limpar</button>
+                    <button type="button" class="acao principal" id="t-comecar"><span class="circulo"><svg width="23" height="23"><use href="#i-comecar"/></svg></span>Começar</button>
+                </div>
+                <p class="dica">Clica nos números para escrever · Enter começa</p>
             </div>
-            <span>:</span>
-            <div class="select-number">
-                <button class="plus"></button>
-                <span id="milliseconds" contenteditable="true">00</span>
-                <button class="minus"></button>
+
+            <div class="estado" id="t-correr" hidden>
+                <div class="anel">
+                    <svg viewBox="0 0 420 420" aria-hidden="true">
+                        <circle class="anel-fundo" cx="210" cy="210" r="200"/>
+                        <circle class="anel-progresso" id="t-anel" cx="210" cy="210" r="200" transform="rotate(-90 210 210)"/>
+                    </svg>
+                    <div class="anel-texto">
+                        <span class="anel-nome" id="t-nome-correr"></span>
+                        <span class="anel-tempo num" id="t-tempo" role="timer" aria-live="off">00:00</span>
+                        <span class="anel-fim num" id="t-fim">acaba às 00:00</span>
+                    </div>
+                </div>
+                <div class="botoes">
+                    <button type="button" class="acao" id="t-recomecar"><span class="circulo"><svg width="23" height="23"><use href="#i-repor"/></svg></span>Recomeçar</button>
+                    <button type="button" class="acao" id="t-parar" hidden><span class="circulo"><svg width="23" height="23"><use href="#i-parar"/></svg></span>Parar</button>
+                    <button type="button" class="acao principal" id="t-pausar"><span class="circulo"><svg width="23" height="23"><use href="#i-pausar"/></svg></span><span class="rotulo">Pausar</span></button>
+                    <button type="button" class="acao" id="t-mais"><span class="circulo"><svg width="23" height="23"><use href="#i-mais"/></svg></span>+1 min</button>
+                </div>
+                <p class="dica" id="t-dica-correr">Espaço pausa · R recomeça · o tempo também aparece no separador do navegador</p>
             </div>
+
+            <div class="estado" id="t-acabou" hidden>
+                <div class="acabou" role="alert">
+                    <svg width="52" height="52" stroke-width="2"><use href="#i-sino"/></svg>
+                    <span class="acabou-titulo">Acabou!</span>
+                    <span class="acabou-ha num" id="t-ha">há 00:00</span>
+                </div>
+                <p class="acabou-resumo" id="t-resumo"></p>
+                <div class="botoes">
+                    <button type="button" class="acao noite" id="t-calar"><span class="circulo"><svg width="24" height="24"><use href="#i-parar"/></svg></span><span class="rotulo">Parar o som</span></button>
+                    <button type="button" class="acao" id="t-adiar"><span class="circulo"><svg width="24" height="24"><use href="#i-mais"/></svg></span>+1 min</button>
+                    <button type="button" class="acao" id="t-repetir"><span class="circulo"><svg width="24" height="24"><use href="#i-repor"/></svg></span>Repetir</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cronómetro -->
+        <section id="vista-cronometro" class="vista" aria-labelledby="titulo-cronometro" hidden>
+            <h1 id="titulo-cronometro" class="so-leitor">Cronómetro</h1>
+            <div class="voltas">
+                <div class="voltas-rolo">
+                    <table>
+                        <thead><tr><th scope="col">Volta</th><th scope="col">Tempo</th><th scope="col">Total</th><th scope="col"><span class="so-leitor">Nota</span></th></tr></thead>
+                        <tbody id="c-voltas"></tbody>
+                    </table>
+                </div>
+                <p class="voltas-vazio" id="c-vazio">Sem voltas</p>
+                <button type="button" class="copiar" id="c-copiar" hidden><svg width="16" height="16"><use href="#i-copiar"/></svg><span class="rotulo">Copiar voltas</span></button>
+            </div>
+            <div class="cron-centro">
+                <p class="cron-tempo num" role="timer" aria-live="off"><span id="c-principal">00:00</span><span class="cent" id="c-cent">,00</span></p>
+                <p class="cron-volta num" id="c-volta">volta 1 · 0:00,00</p>
+                <div class="botoes">
+                    <button type="button" class="acao" id="c-marcar" disabled><span class="circulo"><svg width="23" height="23"><use href="#i-volta"/></svg></span>Volta</button>
+                    <button type="button" class="acao principal" id="c-alternar"><span class="circulo"><svg width="23" height="23"><use href="#i-comecar"/></svg></span><span class="rotulo">Começar</span></button>
+                    <button type="button" class="acao" id="c-zerar" disabled><span class="circulo"><svg width="23" height="23"><use href="#i-repor"/></svg></span>Zerar</button>
+                </div>
+                <p class="dica">Espaço <span id="c-dica-espaco">começa</span> · V marca volta</p>
+            </div>
+        </section>
+
+        <!-- Definições -->
+        <section id="vista-definicoes" class="vista" aria-labelledby="titulo-definicoes" hidden>
+            <div class="definicoes">
+                <h1 id="titulo-definicoes">Definições</h1>
+                <div class="linha">
+                    <span id="r-som">Som no fim</span>
+                    <div class="segmentos" role="group" aria-labelledby="r-som" id="d-som">
+                        <button type="button" data-valor="sino">Sino</button>
+                        <button type="button" data-valor="alarme">Alarme</button>
+                        <button type="button" data-valor="nenhum">Nenhum</button>
+                    </div>
+                </div>
+                <div class="linha">
+                    <label for="d-volume">Volume</label>
+                    <input type="range" id="d-volume" min="0" max="100" step="5">
+                </div>
+                <div class="linha">
+                    <span id="r-aviso">Aviso do sistema quando acaba</span>
+                    <button type="button" class="alavanca" role="switch" id="d-aviso" aria-labelledby="r-aviso"><span></span></button>
+                </div>
+                <p class="linha-nota" id="d-aviso-nota" hidden></p>
+                <div class="linha">
+                    <span id="r-separador">Tempo que falta no separador</span>
+                    <button type="button" class="alavanca" role="switch" id="d-separador" aria-labelledby="r-separador"><span></span></button>
+                </div>
+                <div class="linha">
+                    <span id="r-ligado">Manter o ecrã ligado</span>
+                    <button type="button" class="alavanca" role="switch" id="d-ligado" aria-labelledby="r-ligado"><span></span></button>
+                </div>
+                <div class="linha">
+                    <span id="r-formato">Formato das horas</span>
+                    <div class="segmentos" role="group" aria-labelledby="r-formato" id="d-formato">
+                        <button type="button" data-valor="24">24 h</button>
+                        <button type="button" data-valor="12">12 h</button>
+                    </div>
+                </div>
+                <p class="definicoes-nota">Fica guardado neste navegador. O modo escuro troca-se no interruptor lá em cima.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Adicionar cidade -->
+    <dialog id="dialogo-cidade" aria-labelledby="titulo-dialogo">
+        <div class="puxador" aria-hidden="true"></div>
+        <div class="dialogo-topo">
+            <h2 id="titulo-dialogo">Adicionar cidade</h2>
+            <button type="button" class="redondo pequeno escuro" id="fechar-cidade" aria-label="Fechar"><svg width="18" height="18"><use href="#i-fechar"/></svg></button>
         </div>
-    </section>
-    <section class="center">
-        <button type="button" id="button-reset" class="button off">         <i class="fa-solid fa-rotate-right"></i> </button>
-        <button type="button" id="button-start"  class="button on">         <i class="fa-solid fa-play"></i>         </button>
-        <button type="button" id="button-pause" class="button off" hidden> <i class="fa-solid fa-stop"></i>         </button>
-    </section>
-    <script src="https://moment.github.io/luxon/global/luxon.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/timer.js"></script>
+        <label class="dialogo-campo">
+            <span>Cidade</span>
+            <input type="text" id="procurar-cidade" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sugestoes-cidade" aria-autocomplete="list" >
+        </label>
+        <ul id="sugestoes-cidade" class="sugestoes" role="listbox" aria-label="Cidades encontradas"></ul>
+        <p class="sugestoes-vazio" id="sugestoes-vazio" hidden>Nenhuma cidade com esse nome.</p>
+    </dialog>
+
+    <!-- Ecrã inteiro -->
+    <div id="ecra-inteiro" class="ecra-inteiro" hidden>
+        <p class="ei-nome" id="ei-nome"></p>
+        <p class="ei-tempo num" id="ei-tempo" role="timer" aria-live="off">00:00</p>
+        <div class="ei-barra" id="ei-barra"><div id="ei-progresso"></div></div>
+        <p class="ei-baixo num" id="ei-baixo"></p>
+        <button type="button" class="ei-calar" id="ei-calar" hidden>Parar o som</button>
+        <button type="button" class="ei-sair" id="ei-sair">Esc para sair</button>
+    </div>
+
+    <script src="js/vendor/luxon.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/som.js"></script>
+    <script src="js/cidades.js"></script>
+    <script src="js/relogio.js"></script>
+    <script src="js/temporizador.js"></script>
+    <script src="js/cronometro.js"></script>
+    <script src="js/ecra-inteiro.js"></script>
+    <script src="js/arranque.js"></script>
 </body>
 </html>
